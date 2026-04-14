@@ -3,11 +3,67 @@ set -euo pipefail
 
 SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 REPO_ROOT=$(cd -- "${SCRIPT_DIR}/.." && pwd)
+ENV_FILE=".env"
+
+env_value() {
+  python3 - "$1" <<'PY'
+import sys
+from pathlib import Path
+
+key = sys.argv[1]
+for raw in Path(".env").read_text().splitlines():
+    line = raw.strip()
+    if not line or line.startswith("#") or "=" not in line:
+        continue
+    name, value = line.split("=", 1)
+    if name == key:
+        print(value)
+        break
+PY
+}
+
+resolve_env_value() {
+  local key="$1"
+  local default="$2"
+  local value="${!key:-}"
+
+  if [[ -n "${value}" ]]; then
+    printf '%s' "${value}"
+    return
+  fi
+
+  value="$(env_value "${key}")"
+  if [[ -n "${value}" ]]; then
+    printf '%s' "${value}"
+    return
+  fi
+
+  printf '%s' "${default}"
+}
+
+resolve_required_env_value() {
+  local key="$1"
+  local value="${!key:-}"
+
+  if [[ -n "${value}" ]]; then
+    printf '%s' "${value}"
+    return
+  fi
+
+  value="$(env_value "${key}")"
+  if [[ -n "${value}" ]]; then
+    printf '%s' "${value}"
+    return
+  fi
+
+  echo "${key} must be set in ${ENV_FILE}" >&2
+  exit 1
+}
 
 cd "${REPO_ROOT}"
 
-if [[ ! -f ".env" ]]; then
-  echo "Missing .env. Copy .env.example to .env and fill in the required credentials first." >&2
+if [[ ! -f "${ENV_FILE}" ]]; then
+  echo "Missing ${ENV_FILE}. Copy .env.example to ${ENV_FILE} and fill in the required credentials first." >&2
   exit 1
 fi
 
@@ -26,15 +82,16 @@ if ! command -v curl >/dev/null 2>&1; then
   exit 1
 fi
 
-set -a
-. ".env"
-set +a
+if ! command -v python3 >/dev/null 2>&1; then
+  echo "Required command not found: python3" >&2
+  exit 1
+fi
 
-: "${CONTROL_PLANE_PORT:=8000}"
-: "${PROMETHEUS_PORT:=9090}"
-: "${GRAFANA_PORT:=3000}"
-: "${LITELLM_PORT:=4000}"
-: "${LITELLM_MASTER_KEY:?LITELLM_MASTER_KEY must be set in .env}"
+CONTROL_PLANE_PORT="$(resolve_env_value CONTROL_PLANE_PORT 8000)"
+PROMETHEUS_PORT="$(resolve_env_value PROMETHEUS_PORT 9090)"
+GRAFANA_PORT="$(resolve_env_value GRAFANA_PORT 3000)"
+LITELLM_PORT="$(resolve_env_value LITELLM_PORT 4000)"
+LITELLM_MASTER_KEY="$(resolve_required_env_value LITELLM_MASTER_KEY)"
 
 docker compose --env-file .env -f compose/docker-compose.yml ps
 

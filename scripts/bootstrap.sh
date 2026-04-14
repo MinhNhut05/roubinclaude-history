@@ -26,11 +26,48 @@ require_command() {
   fi
 }
 
+env_value() {
+  python3 - "$1" <<'PY'
+import sys
+from pathlib import Path
+
+key = sys.argv[1]
+for raw in Path(".env").read_text().splitlines():
+    line = raw.strip()
+    if not line or line.startswith("#") or "=" not in line:
+        continue
+    name, value = line.split("=", 1)
+    if name == key:
+        print(value)
+        break
+PY
+}
+
+resolve_env_value() {
+  local key="$1"
+  local default="$2"
+  local value="${!key:-}"
+
+  if [[ -n "${value}" ]]; then
+    printf '%s' "${value}"
+    return
+  fi
+
+  value="$(env_value "${key}")"
+  if [[ -n "${value}" ]]; then
+    printf '%s' "${value}"
+    return
+  fi
+
+  printf '%s' "${default}"
+}
+
 cd "${REPO_ROOT}"
 
 require_command uv
 require_command docker
 require_command curl
+require_command python3
 
 if ! docker compose version >/dev/null 2>&1; then
   echo "Required command not found: docker compose" >&2
@@ -42,9 +79,10 @@ if [[ ! -f "${ENV_FILE}" ]]; then
   exit 1
 fi
 
-set -a
-. "${ENV_FILE}"
-set +a
+LITELLM_PORT="$(resolve_env_value LITELLM_PORT 4000)"
+PROMETHEUS_PORT="$(resolve_env_value PROMETHEUS_PORT 9090)"
+GRAFANA_PORT="$(resolve_env_value GRAFANA_PORT 3000)"
+CONTROL_PLANE_PORT="$(resolve_env_value CONTROL_PLANE_PORT 8000)"
 
 uv sync
 
