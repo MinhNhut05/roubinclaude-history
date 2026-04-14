@@ -3,6 +3,9 @@ name: roubinclaude
 services:
   litellm:
     image: ${LITELLM_IMAGE:-ghcr.io/berriai/litellm:main-stable}
+    env_file:
+      - path: ../.env
+        required: false
     command: ["--config", "/app/config.yaml", "--host", "0.0.0.0", "--port", "4000"]
     environment:
       LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:-}
@@ -25,6 +28,9 @@ services:
 
   grafana:
     image: ${GRAFANA_IMAGE:-grafana/grafana-oss:12.4.0}
+    env_file:
+      - path: ../.env
+        required: false
     environment:
       GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-change-me}
@@ -39,8 +45,12 @@ services:
     build:
       context: ..
       dockerfile: compose/control-plane.Dockerfile
-    command: uvicorn src.control_plane.main:app --host 0.0.0.0 --port 8000
+    env_file:
+      - path: ../.env
+        required: false
+    command: uvicorn src.control_plane.main:app --host ${CONTROL_PLANE_HOST:-0.0.0.0} --port ${CONTROL_PLANE_PORT:-8000}
     environment:
+      CONTROL_PLANE_HOST: ${CONTROL_PLANE_HOST:-0.0.0.0}
       CONTROL_PLANE_PORT: ${CONTROL_PLANE_PORT:-8000}
     ports:
       - "127.0.0.1:${CONTROL_PLANE_PORT:-8000}:8000"
