@@ -62,11 +62,29 @@ resolve_env_value() {
   printf '%s' "${default}"
 }
 
+resolve_required_env_value() {
+  local key="$1"
+  local value="${!key:-}"
+
+  if [[ -n "${value}" ]]; then
+    printf '%s' "${value}"
+    return
+  fi
+
+  value="$(env_value "${key}")"
+  if [[ -n "${value}" ]]; then
+    printf '%s' "${value}"
+    return
+  fi
+
+  echo "${key} must be set in ${ENV_FILE}" >&2
+  exit 1
+}
+
 cd "${REPO_ROOT}"
 
 require_command uv
 require_command docker
-require_command curl
 require_command python3
 
 if ! docker compose version >/dev/null 2>&1; then
@@ -84,9 +102,13 @@ PROMETHEUS_PORT="$(resolve_env_value PROMETHEUS_PORT 9090)"
 GRAFANA_PORT="$(resolve_env_value GRAFANA_PORT 3000)"
 CONTROL_PLANE_PORT="$(resolve_env_value CONTROL_PLANE_PORT 8000)"
 
+for key in RAM_BASE_URL RAM_API_KEY MGR_BASE_URL MGR_API_KEY LITELLM_MASTER_KEY; do
+  resolve_required_env_value "${key}" >/dev/null
+done
+
 uv sync
 
-docker compose --env-file .env -f compose/docker-compose.yml config >/tmp/roubinclaude-compose.rendered.yml
+docker compose --env-file .env -f compose/docker-compose.yml config >"${RENDERED_COMPOSE}"
 docker compose --env-file .env -f compose/docker-compose.yml up -d --build
 
 echo "RoubinClaude stack is starting on localhost:"
@@ -97,6 +119,8 @@ echo "  Control plane: http://127.0.0.1:${CONTROL_PLANE_PORT:-8000}"
 echo "Rendered Compose config: ${RENDERED_COMPOSE}"
 
 if [[ "${VERIFY_AFTER_BOOTSTRAP}" == "true" ]]; then
+  require_command curl
+
   if [[ ! -f scripts/healthcheck.sh ]]; then
     echo "Verification requested, but scripts/healthcheck.sh does not exist yet." >&2
     exit 1
