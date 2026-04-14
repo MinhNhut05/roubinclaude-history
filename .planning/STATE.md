@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 02-01-PLAN.md
-last_updated: "2026-04-14T15:00:54.025Z"
+stopped_at: Completed 02-02-PLAN.md
+last_updated: "2026-04-14T15:08:47.487Z"
 last_activity: 2026-04-14
 progress:
   total_phases: 6
   completed_phases: 1
   total_plans: 6
-  completed_plans: 4
-  percent: 67
+  completed_plans: 5
+  percent: 83
 ---
 
 # Project State
@@ -26,7 +26,7 @@ See: .planning/PROJECT.md (updated 2026-04-14)
 ## Current Position
 
 Phase: 02 (litellm-routing-baseline) — EXECUTING
-Plan: 2 of 3
+Plan: 3 of 3
 Status: Ready to execute
 Last activity: 2026-04-14
 
@@ -53,6 +53,7 @@ Progress: [█████░░░░░] 50%
 
 *Updated after each plan completion*
 | Phase 02 P01 | 5min | 3 tasks | 6 files |
+| Phase 02 P02 | 5min | 3 tasks | 7 files |
 
 ## Accumulated Context
 
@@ -68,6 +69,9 @@ Recent decisions affecting current work:
 - [Phase 02]: Keep config/routing.yaml as the versioned source of truth for the public alias to upstream mapping. — Prevents alias drift between docs, tests, and LiteLLM config.
 - [Phase 02]: Expose Anthropic-shaped LiteLLM aliases instead of backend-specific placeholder names. — Keeps the public contract stable while upstream IDs remain provider-specific.
 - [Phase 02]: Allow route entries to grow with human-readable notes while tests still assert the exact required fields. — Keeps operator-facing documentation aligned without weakening the contract test.
+- [Phase 02]: Keep config/routing.yaml as the versioned retry contract and mirror its exact values into importable Python constants. — Lets later phases import or assert the same contract without magic numbers.
+- [Phase 02]: Exclude authentication, bad request, and policy failures from proxy retries by setting their LiteLLM retry counts to zero. — Retrying non-transient failures would violate the ROUTE-03 threat model.
+- [Phase 02]: Parse committed config files directly in tests instead of adding a YAML dependency just for retry-contract verification. — Keeps the verification path lightweight and committed.
 
 ### Pending Todos
 
@@ -81,6 +85,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-04-14T14:59:12.645Z
-Stopped at: Completed 02-01-PLAN.md
+Last session: 2026-04-14T15:08:21.215Z
+Stopped at: Completed 02-02-PLAN.md
 Resume file: None

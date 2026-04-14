@@ -9,7 +9,7 @@
 
 - [ ] **ROUTE-01**: Operator can start a new Claude Code session with `rclaude` and have the configured default tier mapping applied automatically.
 - [ ] **ROUTE-02**: Each `rclaude` session stays pinned to one selected route/profile for its lifetime unless an explicit session failover occurs.
-- [ ] **ROUTE-03**: API-backed sessions retry failed requests up to 6 times with exponential backoff before the session is marked for fallback.
+- [x] **ROUTE-03**: API-backed sessions retry failed requests up to 6 times with exponential backoff before the session is marked for fallback.
 - [x] **ROUTE-04**: The default v1 mapping uses the tested routes `opus -> RAM claude-opus-4.6`, `sonnet -> MGR cx/gpt-5.4`, and `haiku -> MGR cx/gpt-5.1-codex-mini-high`.
 
 ### Profile Management
@@ -67,7 +67,7 @@
 |-------------|-------|--------|
 | ROUTE-01 | Phase 2 | Pending |
 | ROUTE-02 | Phase 3 | Pending |
-| ROUTE-03 | Phase 2 | Pending |
+| ROUTE-03 | Phase 2 | Complete |
 | ROUTE-04 | Phase 2 | Complete |
 | PROF-01 | Phase 3 | Pending |
 | PROF-02 | Phase 4 | Pending |
