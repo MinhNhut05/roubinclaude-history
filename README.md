@@ -20,6 +20,14 @@ RoubinClaude is a local-first routing and control layer for Claude Code, built a
 
 The bootstrap script runs `uv sync`, renders the Compose config to `/tmp/roubinclaude-compose.rendered.yml`, and starts the stack from `compose/docker-compose.yml`.
 
+## Verification
+
+Run the health-check script after bootstrap:
+
+`bash scripts/healthcheck.sh`
+
+Phase 1 is complete only when both scripts succeed on the same machine.
+
 ## Secret Handling
 
 - Copy `.env.example` to `.env` and keep real credentials only in that local runtime file.
@@ -31,9 +39,21 @@ The bootstrap script runs `uv sync`, renders the Compose config to `/tmp/roubinc
 
 After bootstrap, the local stack is intended to expose these loopback endpoints:
 
-- LiteLLM proxy: `http://127.0.0.1:4000`
-- Prometheus: `http://127.0.0.1:9090`
-- Grafana: `http://127.0.0.1:3000`
-- Control plane: `http://127.0.0.1:8000`
+| Service | URL |
+|---------|-----|
+| LiteLLM proxy | `http://127.0.0.1:4000` |
+| Prometheus | `http://127.0.0.1:9090` |
+| Grafana | `http://127.0.0.1:3000` |
+| Control plane | `http://127.0.0.1:8000` |
 
 These services are intentionally loopback-only defaults for v1.
+
+## Reinstall
+
+Use this exact local reinstall flow on a clean checkout:
+
+1. `cp .env.example .env`
+2. `chmod 600 .env`
+3. Fill in `RAM_BASE_URL`, `RAM_API_KEY`, `MGR_BASE_URL`, `MGR_API_KEY`, `LITELLM_MASTER_KEY`, `GRAFANA_ADMIN_USER`, and `GRAFANA_ADMIN_PASSWORD` in `.env`.
+4. `bash scripts/bootstrap.sh`
+5. `bash scripts/healthcheck.sh`
