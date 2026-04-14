@@ -47,7 +47,7 @@ Plans:
 **Plans**: 3 plans
 
 Plans:
-- [ ] 02-01: Define LiteLLM model aliases and upstream config for the tested route set.
+- [x] 02-01: Define LiteLLM model aliases and upstream config for the tested route set.
 - [ ] 02-02: Implement and verify retry/backoff behavior for API-backed routes.
 - [ ] 02-03: Connect the wrapper launch path to the local proxy and validate end-to-end session startup.
 
@@ -121,7 +121,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Local Stack Foundation | 3/3 | Complete | 2026-04-14 |
-| 2. LiteLLM Routing Baseline | 0/3 | Not started | - |
+| 2. LiteLLM Routing Baseline | 1/3 | In Progress|  |
 | 3. Session and Profile Core | 0/3 | Not started | - |
 | 4. Claude Pro Session Failover | 0/3 | Not started | - |
 | 5. Control Plane UX | 0/3 | Not started | - |
