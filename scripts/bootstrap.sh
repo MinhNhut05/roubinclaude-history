@@ -27,12 +27,13 @@ require_command() {
 }
 
 env_value() {
-  python3 - "$1" <<'PY'
+  ENV_FILE_PATH="${ENV_FILE}" python3 - "$1" <<'PY'
 import sys
+import os
 from pathlib import Path
 
 key = sys.argv[1]
-for raw in Path(".env").read_text().splitlines():
+for raw in Path(os.environ["ENV_FILE_PATH"]).read_text().splitlines():
     line = raw.strip()
     if not line or line.startswith("#") or "=" not in line:
         continue
@@ -46,14 +47,15 @@ PY
 resolve_env_value() {
   local key="$1"
   local default="$2"
-  local value="${!key:-}"
+  local value
 
+  value="$(env_value "${key}")"
   if [[ -n "${value}" ]]; then
     printf '%s' "${value}"
     return
   fi
 
-  value="$(env_value "${key}")"
+  value="${!key:-}"
   if [[ -n "${value}" ]]; then
     printf '%s' "${value}"
     return
@@ -64,14 +66,15 @@ resolve_env_value() {
 
 resolve_required_env_value() {
   local key="$1"
-  local value="${!key:-}"
+  local value
 
+  value="$(env_value "${key}")"
   if [[ -n "${value}" ]]; then
     printf '%s' "${value}"
     return
   fi
 
-  value="$(env_value "${key}")"
+  value="${!key:-}"
   if [[ -n "${value}" ]]; then
     printf '%s' "${value}"
     return
