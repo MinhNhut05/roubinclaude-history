@@ -12,7 +12,7 @@ This roadmap builds the product in dependency order: first a reproducible localh
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Local Stack Foundation** - Create the reproducible localhost stack, env contract, and safe local defaults.
+- [x] **Phase 1: Local Stack Foundation** - Create the reproducible localhost stack, env contract, and safe local defaults.
 - [ ] **Phase 2: LiteLLM Routing Baseline** - Stand up the gateway with the confirmed default tier mapping and retry policy.
 - [ ] **Phase 3: Session and Profile Core** - Add sticky session state and profile-based Claude launch isolation.
 - [ ] **Phase 4: Claude Pro Session Failover** - Support automatic and manual cutover of whole sessions into Claude Pro.
@@ -32,9 +32,9 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 3 plans
 
 Plans:
-- [ ] 01-01: Scaffold repository structure, Compose files, and env examples.
-- [ ] 01-02: Configure localhost-only bindings, volumes, and secret-loading conventions.
-- [ ] 01-03: Add bootstrap and health-check flow for clean reinstall verification.
+- [x] 01-01: Scaffold repository structure, Compose files, and env examples.
+- [x] 01-02: Configure localhost-only bindings, volumes, and secret-loading conventions.
+- [x] 01-03: Add bootstrap and health-check flow for clean reinstall verification.
 
 ### Phase 2: LiteLLM Routing Baseline
 **Goal**: Deliver a working gateway path from Claude Code into LiteLLM using the confirmed default tier mapping plus retry/backoff policy.
@@ -120,7 +120,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Local Stack Foundation | 0/3 | Not started | - |
+| 1. Local Stack Foundation | 3/3 | Complete | 2026-04-14 |
 | 2. LiteLLM Routing Baseline | 0/3 | Not started | - |
 | 3. Session and Profile Core | 0/3 | Not started | - |
 | 4. Claude Pro Session Failover | 0/3 | Not started | - |

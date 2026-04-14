@@ -55,19 +55,25 @@ The current Claude Code environment is inconsistent across `~/.claude/settings.j
 - **Deployment**: The stack should be reproducible via Docker Compose -- reinstallability matters more than minimal process count.
 - **Model Reality**: Route design must respect tested inference behavior, not just `/v1/models` metadata -- MGR Opus and Sonnet aliases have already shown unsupported inference behavior.
 
+## Current State
+
+Phase 1 is complete: the repo now contains the local Docker Compose scaffold, env contract, localhost-only default bindings, a minimal FastAPI control plane, and bootstrap/healthcheck scripts that later phases can extend.
+
+Live bootstrap confirmation is still tracked in `.planning/phases/01-local-stack-foundation/01-HUMAN-UAT.md` because this workspace does not currently have a populated `.env` for the final on-machine verification run.
+
 ## Key Decisions
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Use LiteLLM as the API gateway | It provides one local API surface plus retries, routing primitives, spend tracking, and admin UI hooks | -- Pending |
+| Use LiteLLM as the API gateway | It provides one local API surface plus retries, routing primitives, spend tracking, and admin UI hooks | Phase 1 scaffolded the LiteLLM proxy service and versioned config as the gateway baseline |
 | Use `rclaude` as the single entrypoint | Centralizing launch behavior is cleaner than maintaining multiple shell aliases and env overrides | -- Pending |
 | Define a session as one `claude` process launch | This matches the operator's stated stickiness expectation | -- Pending |
 | Keep latency observable but not actionable in v1 | The operator does not want automatic latency-threshold routing behavior | -- Pending |
 | Fail over to Claude Pro only at session scope | Request-level mixing with Claude Pro would undermine context stability | -- Pending |
 | Manage Claude Pro through wrapper-owned auth profiles | The operator explicitly chose profile abstraction over relying on one ambient login state | -- Pending |
 | Start with fixed tier mapping instead of real weighted splits | Current upstream inference support makes fixed routing the only dependable default | -- Pending |
-| Deploy the stack with Docker Compose and env files | Clean reinstallability and secret hygiene are both required | -- Pending |
-| Keep dashboard access on localhost only | This is a single-user local control plane, not a shared service | -- Pending |
+| Deploy the stack with Docker Compose and env files | Clean reinstallability and secret hygiene are both required | Phase 1 committed the Compose stack, env contract, bootstrap flow, and health checks |
+| Keep dashboard access on localhost only | This is a single-user local control plane, not a shared service | Phase 1 binds LiteLLM, Prometheus, Grafana, and control-plane ports to `127.0.0.1` by default |
 
 ## Evolution
 
@@ -87,4 +93,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-04-14 after initialization*
+*Last updated: 2026-04-14 after Phase 1 completion*

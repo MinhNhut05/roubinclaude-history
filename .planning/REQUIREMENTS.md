@@ -35,8 +35,8 @@
 
 ### Security and Operations
 
-- [ ] **SEC-01**: Secrets are loaded from `.env` or equivalent runtime-managed files instead of shell startup files.
-- [ ] **SEC-02**: Dashboard, Grafana, and control services bind to localhost by default.
+- [x] **SEC-01**: Secrets are loaded from `.env` or equivalent runtime-managed files instead of shell startup files.
+- [x] **SEC-02**: Dashboard, Grafana, and control services bind to localhost by default.
 - [ ] **SEC-03**: The full stack can be recreated from versioned configuration and Docker Compose on the same machine.
 
 ## v2 Requirements
@@ -81,9 +81,9 @@
 | OBS-01 | Phase 6 | Pending |
 | OBS-02 | Phase 6 | Pending |
 | OBS-03 | Phase 6 | Pending |
-| SEC-01 | Phase 1 | Pending |
-| SEC-02 | Phase 1 | Pending |
-| SEC-03 | Phase 1 | Pending |
+| SEC-01 | Phase 1 | Complete |
+| SEC-02 | Phase 1 | Complete |
+| SEC-03 | Phase 1 | Human verification pending |
 
 **Coverage:**
 - v1 requirements: 19 total
@@ -92,4 +92,4 @@
 
 ---
 *Requirements defined: 2026-04-14*
-*Last updated: 2026-04-14 after initial definition*
+*Last updated: 2026-04-14 after Phase 1 completion*
