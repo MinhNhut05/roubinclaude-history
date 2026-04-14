@@ -1,0 +1,14 @@
+model_list:
+  - model_name: ram-upstream
+    litellm_params:
+      model: openai/ram-upstream
+      api_base: os.environ/RAM_BASE_URL
+      api_key: os.environ/RAM_API_KEY
+  - model_name: mgr-upstream
+    litellm_params:
+      model: openai/mgr-upstream
+      api_base: os.environ/MGR_BASE_URL
+      api_key: os.environ/MGR_API_KEY
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
