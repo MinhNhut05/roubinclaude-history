@@ -81,6 +81,18 @@ resolve_required_env_value() {
   exit 1
 }
 
+require_changed_placeholder() {
+  local key="$1"
+  local forbidden="$2"
+  local value
+
+  value="$(resolve_required_env_value "${key}")"
+  if [[ "${value}" == "${forbidden}" ]]; then
+    echo "${key} must not use the placeholder value '${forbidden}' in ${ENV_FILE}" >&2
+    exit 1
+  fi
+}
+
 cd "${REPO_ROOT}"
 
 require_command uv
@@ -105,10 +117,12 @@ CONTROL_PLANE_PORT="$(resolve_env_value CONTROL_PLANE_PORT 8000)"
 for key in RAM_BASE_URL RAM_API_KEY MGR_BASE_URL MGR_API_KEY LITELLM_MASTER_KEY; do
   resolve_required_env_value "${key}" >/dev/null
 done
+require_changed_placeholder GRAFANA_ADMIN_PASSWORD change-me
 
 uv sync
 
-docker compose --env-file .env -f compose/docker-compose.yml config >"${RENDERED_COMPOSE}"
+rm -f "${RENDERED_COMPOSE}"
+( umask 077 && docker compose --env-file .env -f compose/docker-compose.yml config >"${RENDERED_COMPOSE}" )
 docker compose --env-file .env -f compose/docker-compose.yml up -d --build
 
 echo "RoubinClaude stack is starting on localhost:"

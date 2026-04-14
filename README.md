@@ -14,11 +14,11 @@ RoubinClaude is a local-first routing and control layer for Claude Code, built a
    `cp .env.example .env`
 2. Lock the local env file down before adding credentials:
    `chmod 600 .env`
-3. Fill in the upstream credentials and any local port overrides in `.env`.
+3. Fill in the upstream credentials and any local port overrides in `.env`, and replace the placeholder `GRAFANA_ADMIN_PASSWORD=change-me` value before running bootstrap.
 4. Bootstrap the stack from the versioned script:
    `bash scripts/bootstrap.sh`
 
-The bootstrap script runs `uv sync`, renders the Compose config to `/tmp/roubinclaude-compose.rendered.yml`, and starts the stack from `compose/docker-compose.yml`.
+The bootstrap script runs `uv sync`, renders the Compose config to `/tmp/roubinclaude-compose.rendered.yml` with operator-only permissions, and starts the stack from `compose/docker-compose.yml`.
 
 ## Verification
 
@@ -33,6 +33,7 @@ Phase 1 is complete only when both scripts succeed on the same machine.
 - Copy `.env.example` to `.env` and keep real credentials only in that local runtime file.
 - Run `chmod 600 .env` before storing real keys so the file stays operator-only on the local machine.
 - Do not export API keys in shell startup files such as `.zshrc`; keep `RAM_API_KEY`, `MGR_API_KEY`, and `LITELLM_MASTER_KEY` in `.env` instead.
+- Replace `GRAFANA_ADMIN_PASSWORD=change-me` in `.env` before bootstrap; the script rejects the placeholder password to avoid a known default admin credential.
 - Grafana, Prometheus, LiteLLM, and the control plane are intentionally loopback-only defaults for v1 and should remain bound to `127.0.0.1` unless a later phase explicitly changes that policy.
 
 ## Services
@@ -54,6 +55,6 @@ Use this exact local reinstall flow on a clean checkout:
 
 1. `cp .env.example .env`
 2. `chmod 600 .env`
-3. Fill in `RAM_BASE_URL`, `RAM_API_KEY`, `MGR_BASE_URL`, `MGR_API_KEY`, `LITELLM_MASTER_KEY`, `GRAFANA_ADMIN_USER`, and `GRAFANA_ADMIN_PASSWORD` in `.env`.
+3. Fill in `RAM_BASE_URL`, `RAM_API_KEY`, `MGR_BASE_URL`, `MGR_API_KEY`, `LITELLM_MASTER_KEY`, `GRAFANA_ADMIN_USER`, and `GRAFANA_ADMIN_PASSWORD` in `.env`, and change the Grafana password from the placeholder value.
 4. `bash scripts/bootstrap.sh`
 5. `bash scripts/healthcheck.sh`
