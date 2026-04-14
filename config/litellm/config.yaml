@@ -1,13 +1,18 @@
 # Runtime secrets and upstream URLs are injected via Compose env_file.
 model_list:
-  - model_name: ram-upstream
+  - model_name: claude-opus-4-6
     litellm_params:
-      model: openai/ram-upstream
+      model: openai/claude-opus-4.6
       api_base: os.environ/RAM_BASE_URL
       api_key: os.environ/RAM_API_KEY
-  - model_name: mgr-upstream
+  - model_name: claude-sonnet-4-6
     litellm_params:
-      model: openai/mgr-upstream
+      model: openai/cx/gpt-5.4
+      api_base: os.environ/MGR_BASE_URL
+      api_key: os.environ/MGR_API_KEY
+  - model_name: claude-haiku-4-5
+    litellm_params:
+      model: openai/cx/gpt-5.1-codex-mini-high
       api_base: os.environ/MGR_BASE_URL
       api_key: os.environ/MGR_API_KEY
 
