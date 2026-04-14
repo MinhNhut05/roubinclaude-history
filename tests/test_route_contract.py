@@ -6,12 +6,19 @@ ROUTING_CONTRACT = Path("config/routing.yaml")
 
 def load_default_routes() -> dict[str, dict[str, str]]:
     routes: dict[str, dict[str, str]] = {}
+    in_default_routes = False
     current_route: str | None = None
 
     for raw_line in ROUTING_CONTRACT.read_text(encoding="utf-8").splitlines():
         if not raw_line or raw_line.lstrip().startswith("#"):
             continue
         if raw_line == "default_routes:":
+            in_default_routes = True
+            continue
+        if raw_line and not raw_line.startswith(" "):
+            in_default_routes = False
+            current_route = None
+        if not in_default_routes:
             continue
         if raw_line.startswith("  ") and not raw_line.startswith("    "):
             current_route = raw_line.strip().removesuffix(":")

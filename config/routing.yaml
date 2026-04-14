@@ -14,3 +14,10 @@ default_routes:
     upstream: mgr
     upstream_model: cx/gpt-5.1-codex-mini-high
     notes: "Haiku -> claude-haiku-4-5 -> MGR -> cx/gpt-5.1-codex-mini-high"
+
+retry_policy:
+  max_attempts: 6
+  strategy: exponential
+  initial_delay_seconds: 1
+  multiplier: 2
+  max_delay_seconds: 32
