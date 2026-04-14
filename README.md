@@ -15,14 +15,10 @@ RoubinClaude is a local-first routing and control layer for Claude Code, built a
 2. Lock the local env file down before adding credentials:
    `chmod 600 .env`
 3. Fill in the upstream credentials and any local port overrides in `.env`.
-4. Install the Python workspace dependencies:
-   `uv sync`
-5. Validate the stack definition:
-   `docker compose -f compose/docker-compose.yml config`
-6. Start the local services:
-   `docker compose -f compose/docker-compose.yml up -d`
+4. Bootstrap the stack from the versioned script:
+   `bash scripts/bootstrap.sh`
 
-The stack definition lives at `compose/docker-compose.yml`.
+The bootstrap script runs `uv sync`, renders the Compose config to `/tmp/roubinclaude-compose.rendered.yml`, and starts the stack from `compose/docker-compose.yml`.
 
 ## Secret Handling
 
