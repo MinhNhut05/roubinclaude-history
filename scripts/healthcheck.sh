@@ -60,6 +60,23 @@ resolve_required_env_value() {
   exit 1
 }
 
+wait_for_http() {
+  local url="$1"
+  local label="$2"
+  shift 2
+
+  for _ in {1..30}; do
+    if curl -fsS "$@" "${url}" >/dev/null; then
+      echo "${label}"
+      return 0
+    fi
+    sleep 2
+  done
+
+  echo "Timed out waiting for ${url}" >&2
+  return 1
+}
+
 cd "${REPO_ROOT}"
 
 if [[ ! -f "${ENV_FILE}" ]]; then
@@ -95,14 +112,19 @@ LITELLM_MASTER_KEY="$(resolve_required_env_value LITELLM_MASTER_KEY)"
 
 docker compose --env-file .env -f compose/docker-compose.yml ps
 
-curl -fsS http://127.0.0.1:${CONTROL_PLANE_PORT}/healthz >/dev/null
-echo "Control plane is healthy on 127.0.0.1:${CONTROL_PLANE_PORT}"
+wait_for_http \
+  "http://127.0.0.1:${CONTROL_PLANE_PORT}/healthz" \
+  "Control plane is healthy on 127.0.0.1:${CONTROL_PLANE_PORT}"
 
-curl -fsS http://127.0.0.1:${PROMETHEUS_PORT}/-/ready >/dev/null
-echo "Prometheus is ready on 127.0.0.1:${PROMETHEUS_PORT}"
+wait_for_http \
+  "http://127.0.0.1:${PROMETHEUS_PORT}/-/ready" \
+  "Prometheus is ready on 127.0.0.1:${PROMETHEUS_PORT}"
 
-curl -fsS http://127.0.0.1:${GRAFANA_PORT}/api/health >/dev/null
-echo "Grafana is healthy on 127.0.0.1:${GRAFANA_PORT}"
+wait_for_http \
+  "http://127.0.0.1:${GRAFANA_PORT}/api/health" \
+  "Grafana is healthy on 127.0.0.1:${GRAFANA_PORT}"
 
-curl -fsS -H "Authorization: Bearer ${LITELLM_MASTER_KEY}" http://127.0.0.1:${LITELLM_PORT}/v1/models >/dev/null
-echo "LiteLLM is reachable on 127.0.0.1:${LITELLM_PORT}"
+wait_for_http \
+  "http://127.0.0.1:${LITELLM_PORT}/v1/models" \
+  "LiteLLM is reachable on 127.0.0.1:${LITELLM_PORT}" \
+  -H "Authorization: Bearer ${LITELLM_MASTER_KEY}"

@@ -102,5 +102,6 @@ if [[ "${VERIFY_AFTER_BOOTSTRAP}" == "true" ]]; then
     exit 1
   fi
 
+  echo "Waiting for stack services to become ready before finishing verification..."
   bash scripts/healthcheck.sh
 fi
