@@ -3,11 +3,14 @@ default_routes:
     public_model: claude-opus-4-6
     upstream: ram
     upstream_model: claude-opus-4.6
+    notes: "Opus -> claude-opus-4-6 -> RAM -> claude-opus-4.6"
   sonnet:
     public_model: claude-sonnet-4-6
     upstream: mgr
     upstream_model: cx/gpt-5.4
+    notes: "Sonnet -> claude-sonnet-4-6 -> MGR -> cx/gpt-5.4"
   haiku:
     public_model: claude-haiku-4-5
     upstream: mgr
     upstream_model: cx/gpt-5.1-codex-mini-high
+    notes: "Haiku -> claude-haiku-4-5 -> MGR -> cx/gpt-5.1-codex-mini-high"

@@ -28,6 +28,18 @@ Run the health-check script after bootstrap:
 
 Phase 1 is complete only when both scripts succeed on the same machine.
 
+## Routing Baseline
+
+Phase 2 fixes the default v1 route mapping in committed config instead of leaving it implicit in shell state or placeholder proxy aliases. These aliases are the only supported API-backed defaults for now:
+
+| Tier | Mapping |
+|------|---------|
+| Opus | `Opus -> claude-opus-4-6 -> RAM -> claude-opus-4.6` |
+| Sonnet | `Sonnet -> claude-sonnet-4-6 -> MGR -> cx/gpt-5.4` |
+| Haiku | `Haiku -> claude-haiku-4-5 -> MGR -> cx/gpt-5.1-codex-mini-high` |
+
+`/v1/models` reachability is not sufficient proof of usable inference. The public alias must stay aligned with a tested upstream model that can actually complete requests through LiteLLM.
+
 ## Secret Handling
 
 - Copy `.env.example` to `.env` and keep real credentials only in that local runtime file.

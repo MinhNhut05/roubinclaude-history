@@ -25,20 +25,20 @@ def load_default_routes() -> dict[str, dict[str, str]]:
 
 
 def test_default_route_mapping_matches_phase_two_contract() -> None:
-    assert load_default_routes() == {
-        "opus": {
-            "public_model": "claude-opus-4-6",
-            "upstream": "ram",
-            "upstream_model": "claude-opus-4.6",
-        },
-        "sonnet": {
-            "public_model": "claude-sonnet-4-6",
-            "upstream": "mgr",
-            "upstream_model": "cx/gpt-5.4",
-        },
-        "haiku": {
-            "public_model": "claude-haiku-4-5",
-            "upstream": "mgr",
-            "upstream_model": "cx/gpt-5.1-codex-mini-high",
-        },
-    }
+    routes = load_default_routes()
+
+    assert set(routes) == {"opus", "sonnet", "haiku"}
+    assert routes["opus"]["public_model"] == "claude-opus-4-6"
+    assert routes["opus"]["upstream"] == "ram"
+    assert routes["opus"]["upstream_model"] == "claude-opus-4.6"
+    assert routes["opus"]["notes"] == "Opus -> claude-opus-4-6 -> RAM -> claude-opus-4.6"
+
+    assert routes["sonnet"]["public_model"] == "claude-sonnet-4-6"
+    assert routes["sonnet"]["upstream"] == "mgr"
+    assert routes["sonnet"]["upstream_model"] == "cx/gpt-5.4"
+    assert routes["sonnet"]["notes"] == "Sonnet -> claude-sonnet-4-6 -> MGR -> cx/gpt-5.4"
+
+    assert routes["haiku"]["public_model"] == "claude-haiku-4-5"
+    assert routes["haiku"]["upstream"] == "mgr"
+    assert routes["haiku"]["upstream_model"] == "cx/gpt-5.1-codex-mini-high"
+    assert routes["haiku"]["notes"] == "Haiku -> claude-haiku-4-5 -> MGR -> cx/gpt-5.1-codex-mini-high"
