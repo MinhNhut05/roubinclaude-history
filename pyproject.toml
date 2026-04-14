@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling>=1.25,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "roubinclaude"
+version = "0.1.0"
+description = "Local routing and control layer for Claude Code."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "uvicorn[standard]>=0.30,<1",
+  "typer>=0.16,<1",
+  "pydantic>=2.11,<3",
+  "httpx>=0.28,<1",
+  "prometheus-client>=0.23,<1",
+  "sqlmodel>=0.0.22,<1",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/control_plane", "src/rclaude", "src/shared"]
