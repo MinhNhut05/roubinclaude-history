@@ -7,12 +7,6 @@ services:
       - path: ../.env
         required: false
     command: ["--config", "/app/config.yaml", "--host", "0.0.0.0", "--port", "4000"]
-    environment:
-      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:-}
-      RAM_BASE_URL: ${RAM_BASE_URL:-}
-      RAM_API_KEY: ${RAM_API_KEY:-}
-      MGR_BASE_URL: ${MGR_BASE_URL:-}
-      MGR_API_KEY: ${MGR_API_KEY:-}
     ports:
       - "127.0.0.1:${LITELLM_PORT:-4000}:4000"
     volumes:
