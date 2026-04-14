@@ -1,0 +1,10 @@
+.env
+.venv/
+state/runtime/
+state/runtime/*.db
+state/runtime/*.db-shm
+state/runtime/*.db-wal
+state/runtime/*.sqlite
+state/runtime/*.sqlite3
+state/runtime/*.json
+state/runtime/*.jsonl
