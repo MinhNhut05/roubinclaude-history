@@ -40,6 +40,8 @@ Phase 2 fixes the default v1 route mapping in committed config instead of leavin
 
 `/v1/models` reachability is not sufficient proof of usable inference. The public alias must stay aligned with a tested upstream model that can actually complete requests through LiteLLM.
 
+The API-backed baseline uses a 6-attempt exponential retry contract with a 1-second initial delay and a 32-second cap before later phases make any failover decision from retry exhaustion.
+
 ## Secret Handling
 
 - Copy `.env.example` to `.env` and keep real credentials only in that local runtime file.

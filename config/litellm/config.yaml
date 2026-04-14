@@ -1,4 +1,18 @@
 # Runtime secrets and upstream URLs are injected via Compose env_file.
+litellm_settings:
+  num_retries: 6
+
+router_settings:
+  num_retries: 6
+  retry_after: 1
+  retry_policy:
+    AuthenticationErrorRetries: 0
+    BadRequestErrorRetries: 0
+    ContentPolicyViolationErrorRetries: 0
+    InternalServerErrorRetries: 6
+    RateLimitErrorRetries: 6
+    TimeoutErrorRetries: 6
+
 model_list:
   - model_name: claude-opus-4-6
     litellm_params:
