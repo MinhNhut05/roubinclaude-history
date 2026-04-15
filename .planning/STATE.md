@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: executing
-stopped_at: Completed 02-02-PLAN.md
-last_updated: "2026-04-14T15:08:47.487Z"
-last_activity: 2026-04-14
+status: verifying
+stopped_at: Completed 02-03-PLAN.md
+last_updated: "2026-04-15T04:16:22.653Z"
+last_activity: 2026-04-15
 progress:
   total_phases: 6
-  completed_phases: 1
+  completed_phases: 2
   total_plans: 6
-  completed_plans: 5
-  percent: 83
+  completed_plans: 6
+  percent: 100
 ---
 
 # Project State
@@ -27,8 +27,8 @@ See: .planning/PROJECT.md (updated 2026-04-14)
 
 Phase: 02 (litellm-routing-baseline) — EXECUTING
 Plan: 3 of 3
-Status: Ready to execute
-Last activity: 2026-04-14
+Status: Phase complete — ready for verification
+Last activity: 2026-04-15
 
 Progress: [█████░░░░░] 50%
 
@@ -54,6 +54,7 @@ Progress: [█████░░░░░] 50%
 *Updated after each plan completion*
 | Phase 02 P01 | 5min | 3 tasks | 6 files |
 | Phase 02 P02 | 5min | 3 tasks | 7 files |
+| Phase 02 P03 | 24min | 3 tasks | 8 files |
 
 ## Accumulated Context
 
@@ -72,6 +73,9 @@ Recent decisions affecting current work:
 - [Phase 02]: Keep config/routing.yaml as the versioned retry contract and mirror its exact values into importable Python constants. — Lets later phases import or assert the same contract without magic numbers.
 - [Phase 02]: Exclude authentication, bad request, and policy failures from proxy retries by setting their LiteLLM retry counts to zero. — Retrying non-transient failures would violate the ROUTE-03 threat model.
 - [Phase 02]: Parse committed config files directly in tests instead of adding a YAML dependency just for retry-contract verification. — Keeps the verification path lightweight and committed.
+- [Phase 02]: Keep rclaude as a thin env shim that points Claude Code at the loopback LiteLLM proxy instead of adding premature session-state logic in Phase 2. — Keeps Phase 2 stateless and leaves session persistence to Phase 3.
+- [Phase 02]: Require a committed routecheck.sh inference probe for Opus, Sonnet, and Haiku rather than treating /v1/models reachability as sufficient proof. — Makes route usability depend on real inference behavior instead of metadata-only health.
+- [Phase 02]: Treat the manual rclaude startup checklist as the final proof path for ROUTE-01 until the project has a safe noninteractive Claude Code launch check. — The target behavior is still an interactive external CLI session.
 
 ### Pending Todos
 
@@ -85,6 +89,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-04-14T15:08:21.215Z
-Stopped at: Completed 02-02-PLAN.md
+Last session: 2026-04-15T04:16:22.650Z
+Stopped at: Completed 02-03-PLAN.md
 Resume file: None
