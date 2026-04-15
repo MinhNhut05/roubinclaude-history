@@ -42,6 +42,16 @@ Phase 2 fixes the default v1 route mapping in committed config instead of leavin
 
 The API-backed baseline uses a 6-attempt exponential retry contract with a 1-second initial delay and a 32-second cap before later phases make any failover decision from retry exhaustion.
 
+## Wrapper Launch
+
+Phase 2 introduces `rclaude` as the only supported launcher for API-backed Claude Code sessions. The wrapper reads the repo-local `.env` file, points Claude Code at the local LiteLLM proxy instead of a direct RAM or MGR upstream, and pins the committed default aliases for Opus, Sonnet, and Haiku at session startup.
+
+Before running the wrapper, populate `.env` with `RAM_BASE_URL`, `RAM_API_KEY`, `MGR_BASE_URL`, `MGR_API_KEY`, and `LITELLM_MASTER_KEY`.
+
+- `rclaude doctor` prints the effective proxy base URL, redacts `ANTHROPIC_API_KEY`, shows the pinned `claude-opus-4-6`, `claude-sonnet-4-6`, and `claude-haiku-4-5` aliases, and reports whether the `claude` executable is available on `PATH`.
+- `rclaude launch` execs `claude` with `ANTHROPIC_BASE_URL`, `ANTHROPIC_API_KEY`, `ANTHROPIC_DEFAULT_OPUS_MODEL`, `ANTHROPIC_DEFAULT_SONNET_MODEL`, and `ANTHROPIC_DEFAULT_HAIKU_MODEL` set from the committed route contract.
+- `bash scripts/routecheck.sh` sends real inference probes through the three default aliases so operators do not rely on `/v1/models` metadata alone.
+
 ## Secret Handling
 
 - Copy `.env.example` to `.env` and keep real credentials only in that local runtime file.
