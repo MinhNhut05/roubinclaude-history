@@ -1,15 +1,41 @@
-# Phase 2 Human UAT
+---
+status: partial
+phase: 02-litellm-routing-baseline
+source: [02-VERIFICATION.md]
+started: 2026-04-15T04:26:44Z
+updated: 2026-04-15T04:26:44Z
+---
 
-This checklist is the final proof path for `ROUTE-01` until the project has a safe noninteractive Claude Code startup check.
+## Current Test
 
-1. If `.env` does not exist yet, run `cp .env.example .env`.
-2. Fill `.env` with real `RAM_BASE_URL`, `RAM_API_KEY`, `MGR_BASE_URL`, `MGR_API_KEY`, and `LITELLM_MASTER_KEY` values.
-3. Run `bash scripts/bootstrap.sh`.
-4. Run `bash scripts/routecheck.sh`.
-5. Run `rclaude doctor`.
-6. Launch a real session with `rclaude` or `rclaude launch`.
-7. Confirm Claude Code starts successfully on the operator machine.
-8. Confirm the session is using the local proxy defaults rather than a direct upstream:
-   `ANTHROPIC_BASE_URL` points at `http://127.0.0.1:${LITELLM_PORT}` and the default aliases are `claude-opus-4-6`, `claude-sonnet-4-6`, and `claude-haiku-4-5`.
+[awaiting human testing]
 
-Manual UAT remains required for `ROUTE-01` because the final target is an interactive Claude Code startup path, and this phase does not yet provide a safe fully automated end-to-end session launch check.
+## Tests
+
+### 1. Real alias probe
+run: `bash scripts/routecheck.sh`
+expected: The script prints `PASS claude-opus-4-6 -> ram`, `PASS claude-sonnet-4-6 -> mgr`, and `PASS claude-haiku-4-5 -> mgr` against the local LiteLLM proxy.
+result: [pending]
+
+### 2. Interactive `rclaude` launch
+run: `rclaude doctor` and then `rclaude` or `rclaude launch`
+expected: `rclaude` reports the loopback LiteLLM base URL and pinned aliases, then Claude Code starts using the local proxy defaults.
+result: [pending]
+
+### 3. Live retry timing
+run: Trigger a retriable proxy or upstream failure while the local stack is running.
+expected: Only transient failures retry, retries stop after 6 attempts, and the wait pattern follows the committed exponential schedule.
+result: [pending]
+
+## Summary
+
+total: 3
+passed: 0
+issues: 0
+pending: 3
+skipped: 0
+blocked: 0
+
+## Gaps
+
+None yet.
