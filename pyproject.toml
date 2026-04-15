@@ -19,5 +19,8 @@ dependencies = [
   "pytest>=8,<9",
 ]
 
+[project.scripts]
+rclaude = "src.rclaude.cli:main"
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/control_plane", "src/rclaude", "src/shared"]
